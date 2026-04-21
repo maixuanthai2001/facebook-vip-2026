@@ -1,1 +1,472 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facebook • 2026 VIP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap');
+        
+        body { font-family: 'Inter', system_ui, sans-serif; }
+        
+        .glass { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); }
+        .dark .glass { background: rgba(30,30,30,0.95); }
+        
+        .vip-blue { color: #1877f2; }
+        .vip-purple { background: linear-gradient(90deg, #c026d3, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .vip-gold { color: #f59e0b; text-shadow: 0 0 10px #f59e0b; }
+        .vip-rainbow { 
+            background: linear-gradient(90deg, #f43f5e, #a855f7, #3b82f6, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 2.5s linear infinite;
+        }
+        
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .vip-glow-blue { box-shadow: 0 0 15px #1877f2; }
+        .vip-glow-purple { box-shadow: 0 0 15px #a855f7; }
+        .vip-glow-gold { box-shadow: 0 0 20px #f59e0b; }
+        .vip-glow-rainbow { box-shadow: 0 0 25px #a855f7; }
+        
+        .modern-post { transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .modern-post:hover { transform: translateY(-6px); }
+        
+        .floating-btn {
+            box-shadow: 0 10px 30px -10px rgb(24 119 242 / 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 15px 35px -10px rgb(24 119 242 / 0.6);
+        }
+        
+        .grok-message {
+            animation: fadeInUp 0.3s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#f0f2f5] dark:bg-[#18191a]">
+    
+    <!-- Navbar -->
+    <nav class="glass sticky top-0 z-50 border-b border-gray-200 dark:border-gray-700">
+        <div class="max-w-screen-xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-x-3">
+                    <div class="flex items-center gap-x-2">
+                        <div class="w-10 h-10 bg-gradient-to-br from-[#1877f2] to-[#3b82f6] rounded-2xl flex items-center justify-center">
+                            <i class="fab fa-facebook-f text-white text-3xl"></i>
+                        </div>
+                        <span class="font-bold text-3xl bg-gradient-to-r from-[#1877f2] to-[#3b82f6] bg-clip-text text-transparent">facebook</span>
+                    </div>
+                    
+                    <div class="hidden md:block relative w-80">
+                        <input type="text" class="w-full bg-[#f0f2f5] dark:bg-[#3a3b3c] rounded-3xl pl-10 py-2.5 text-sm focus:outline-none" placeholder="Tìm kiếm...">
+                        <i class="fas fa-search absolute left-4 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-x-4">
+                    <!-- Profile + VIP -->
+                    <div onclick="showVIPSwitcher()" class="flex items-center gap-x-2 bg-white dark:bg-[#3a3b3c] rounded-3xl pr-3 pl-1 py-1 cursor-pointer shadow">
+                        <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-white">
+                            <img id="profile-avatar" src="https://i.pravatar.cc/36?img=68" alt="">
+                        </div>
+                        <div>
+                            <div class="font-semibold text-sm">Minh Tuấn</div>
+                            <div id="current-vip-text" class="text-xs font-bold text-[#1877f2]">VIP Blue</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-screen-xl mx-auto px-4 pt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- Main Feed -->
+            <div class="lg:col-span-7 xl:col-span-8">
+                
+                <!-- Stories -->
+                <div class="glass rounded-3xl p-4 mb-5">
+                    <div class="flex gap-4 overflow-x-auto pb-2">
+                        <div onclick="createStory()" class="flex flex-col items-center flex-shrink-0 cursor-pointer">
+                            <div class="w-14 h-14 rounded-full border-[3px] border-[#1877f2] p-0.5 relative">
+                                <img src="https://i.pravatar.cc/56?img=68" class="rounded-full">
+                                <div class="absolute -bottom-1 -right-1 w-6 h-6 bg-[#1877f2] rounded-full flex items-center justify-center border-2 border-white">
+                                    <i class="fas fa-plus text-white text-xs"></i>
+                                </div>
+                            </div>
+                            <span class="text-xs mt-1">Tin của bạn</span>
+                        </div>
+                        
+                        <!-- VIP Stories -->
+                        <div class="flex flex-col items-center flex-shrink-0 cursor-pointer">
+                            <div class="w-14 h-14 rounded-full p-0.5 vip-glow-purple">
+                                <img src="https://i.pravatar.cc/56?img=47" class="rounded-full">
+                            </div>
+                            <span class="text-xs mt-1">Linh <span class="text-purple-500">VIP</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Create Post -->
+                <div class="glass rounded-3xl p-4 mb-5">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-11 h-11 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/44?img=68" alt=""></div>
+                        <div onclick="showCreatePostModal()" class="flex-1 bg-[#f0f2f5] dark:bg-[#3a3b3c] hover:bg-[#e4e6ea] rounded-3xl py-3 px-5 cursor-pointer text-gray-500">
+                            Minh Tuấn ơi, bạn đang nghĩ gì?
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Posts -->
+                <div id="feed-container">
+                    <!-- VIP Post -->
+                    <div class="glass modern-post rounded-3xl shadow mb-5 border border-yellow-400/40 vip-glow-gold">
+                        <div class="p-5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-x-3">
+                                    <div class="w-11 h-11 rounded-full overflow-hidden border-2 border-yellow-400">
+                                        <img src="https://i.pravatar.cc/44?img=32" alt="">
+                                    </div>
+                                    <div>
+                                        <div class="flex items-center gap-x-2">
+                                            <span class="font-bold">Sơn Tùng M-TP</span>
+                                            <div class="vip-badge bg-gradient-to-r from-yellow-400 to-amber-500 text-white px-3 py-0.5 rounded-full text-xs flex items-center">
+                                                <i class="fas fa-crown mr-1"></i> VIP Celebrity
+                                            </div>
+                                        </div>
+                                        <div class="text-xs text-gray-500">2 giờ trước</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 text-[15px]">
+                                Cảm ơn mọi người đã yêu thích album mới! ❤️ Album "Chúng ta của hiện tại" đang hot trên toàn cầu.
+                            </div>
+                        </div>
+                        
+                        <div class="px-5 py-3 border-t flex justify-between text-sm">
+                            <div onclick="likePost(this)" class="flex items-center gap-x-1 cursor-pointer">
+                                <i class="far fa-thumbs-up"></i> <span class="like-count">284.7K</span>
+                            </div>
+                            <div onclick="showComments(this)" class="cursor-pointer">42.3K bình luận</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Normal Post -->
+                    <div class="glass modern-post rounded-3xl shadow mb-5">
+                        <div class="p-5">
+                            <div class="flex items-center gap-x-3">
+                                <div class="w-11 h-11 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/44?img=47" alt=""></div>
+                                <div>
+                                    <div class="flex items-center gap-x-2">
+                                        <span class="font-semibold">Nguyễn Linh</span>
+                                        <div class="vip-badge bg-gradient-to-r from-purple-500 to-violet-600 text-white px-3 py-0.5 rounded-full text-xs flex items-center">
+                                            <i class="fas fa-music mr-1"></i> VIP Artist
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                Hôm nay trời đẹp quá, ai đi cà phê với mình không? ☕️
+                            </div>
+                        </div>
+                        
+                        <div class="px-5 py-3 border-t flex justify-between text-sm">
+                            <div onclick="likePost(this)" class="flex items-center gap-x-1 cursor-pointer">
+                                <i class="far fa-thumbs-up"></i> <span class="like-count">12.4K</span>
+                            </div>
+                            <div onclick="showComments(this)" class="cursor-pointer">1.8K bình luận</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Sidebar -->
+            <div class="lg:col-span-5 xl:col-span-4">
+                <div class="glass rounded-3xl p-5 sticky top-20">
+                    <div class="font-semibold mb-4">Liên hệ</div>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-x-3">
+                            <div class="relative">
+                                <img src="https://i.pravatar.cc/36?img=25" class="w-9 h-9 rounded-full">
+                                <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                            </div>
+                            <span>Hương Giang (VIP Legend)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Grok Button -->
+    <div onclick="openGrokChat()" class="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-[#1877f2] to-[#3b82f6] rounded-full flex items-center justify-center cursor-pointer floating-btn z-[999]">
+        <div class="text-white text-2xl">
+            <i class="fas fa-robot"></i>
+        </div>
+    </div>
+
+    <!-- Grok Chat Modal -->
+    <div id="grok-modal" onclick="closeGrokChat()" class="hidden fixed inset-0 bg-black/70 z-[1000] flex items-end md:items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" class="glass w-full md:w-[420px] md:rounded-3xl md:m-4 rounded-t-3xl overflow-hidden">
+            <!-- Grok Header -->
+            <div class="bg-gradient-to-r from-[#1877f2] to-[#3b82f6] px-4 py-3 flex items-center justify-between text-white">
+                <div class="flex items-center gap-x-3">
+                    <div class="w-9 h-9 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold">Grok 4.3</div>
+                        <div class="text-xs opacity-80">Online • Powered by xAI</div>
+                    </div>
+                </div>
+                <div onclick="closeGrokChat()" class="cursor-pointer text-xl">×</div>
+            </div>
+            
+            <!-- Chat Body -->
+            <div id="grok-chat-body" class="h-96 overflow-y-auto p-4 space-y-4 bg-[#f8fafc] dark:bg-[#1f2937]">
+                <!-- Messages will be added here by JS -->
+            </div>
+            
+            <!-- Input -->
+            <div class="p-4 border-t flex gap-x-2">
+                <input id="grok-input" type="text" class="flex-1 border rounded-3xl px-4 py-2.5 text-sm focus:outline-none" placeholder="Hỏi Grok bất cứ điều gì...">
+                <button onclick="sendGrokMessage()" class="px-5 bg-[#1877f2] text-white rounded-3xl">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind + Dark mode
+        function initTailwind() {
+            document.documentElement.classList.add('dark');
+        }
+        
+        // VIP System
+        let currentVIP = 'blue';
+        
+        const vipData = {
+            blue: { name: "VIP Blue", color: "#1877f2", class: "vip-blue" },
+            purple: { name: "VIP Artist", color: "#a855f7", class: "vip-purple" },
+            gold: { name: "VIP Celebrity", color: "#f59e0b", class: "vip-gold" },
+            rainbow: { name: "VIP Legend", color: "#a855f7", class: "vip-rainbow" }
+        };
+        
+        function showVIPSwitcher() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/60 z-[9999] flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass w-80 rounded-3xl p-6">
+                    <div class="font-bold text-lg mb-4 text-center">Chọn gói VIP</div>
+                    
+                    <div onclick="changeVIP('blue', this)" class="flex items-center gap-x-3 p-3 rounded-2xl hover:bg-[#f0f2f5] cursor-pointer mb-2">
+                        <div class="w-8 h-8 rounded-full bg-[#1877f2]"></div>
+                        <div>
+                            <div class="font-semibold">VIP Blue</div>
+                            <div class="text-xs text-gray-500">Gói cơ bản</div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="changeVIP('purple', this)" class="flex items-center gap-x-3 p-3 rounded-2xl hover:bg-[#f0f2f5] cursor-pointer mb-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-violet-600"></div>
+                        <div>
+                            <div class="font-semibold">VIP Artist <span class="text-xs">(Ca sĩ)</span></div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="changeVIP('gold', this)" class="flex items-center gap-x-3 p-3 rounded-2xl hover:bg-[#f0f2f5] cursor-pointer mb-2">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-yellow-400 to-amber-500"></div>
+                        <div>
+                            <div class="font-semibold">VIP Celebrity</div>
+                        </div>
+                    </div>
+                    
+                    <div onclick="changeVIP('rainbow', this)" class="flex items-center gap-x-3 p-3 rounded-2xl hover:bg-[#f0f2f5] cursor-pointer">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500"></div>
+                        <div>
+                            <div class="font-semibold">VIP Legend</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.onclick = () => modal.remove();
+        }
+        
+        function changeVIP(tier, element) {
+            currentVIP = tier;
+            const data = vipData[tier];
+            
+            // Update UI
+            document.getElementById('current-vip-text').innerHTML = data.name;
+            document.getElementById('current-vip-text').className = `text-xs font-bold ${data.class}`;
+            
+            // Update avatar border
+            const avatar = document.getElementById('profile-avatar');
+            avatar.style.border = `3px solid ${data.color}`;
+            
+            // Close modal
+            element.closest('.fixed').remove();
+            
+            // Show toast
+            showToast(`Đã chuyển sang ${data.name}!`);
+        }
+        
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-20 left-1/2 -translate-x-1/2 bg-black text-white px-6 py-3 rounded-3xl text-sm shadow-lg';
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2200);
+        }
+        
+        // Grok Chat
+        let grokMessages = [];
+        
+        function openGrokChat() {
+            const modal = document.getElementById('grok-modal');
+            modal.style.display = 'flex';
+            
+            if (grokMessages.length === 0) {
+                addGrokMessage("Xin chào! Tôi là Grok 4.3. Bạn muốn hỏi gì về Facebook VIP hay tính năng mới không?", true);
+            }
+        }
+        
+        function closeGrokChat() {
+            document.getElementById('grok-modal').style.display = 'none';
+        }
+        
+        function addGrokMessage(text, isBot = false) {
+            const body = document.getElementById('grok-chat-body');
+            const msg = document.createElement('div');
+            msg.className = `grok-message flex ${isBot ? 'justify-start' : 'justify-end'}`;
+            msg.innerHTML = `
+                <div class="${isBot ? 'bg-white dark:bg-[#3a3b3c]' : 'bg-[#1877f2] text-white'} px-4 py-2.5 rounded-3xl max-w-[80%] text-sm">
+                    ${text}
+                </div>
+            `;
+            body.appendChild(msg);
+            body.scrollTop = body.scrollHeight;
+            grokMessages.push({text, isBot});
+        }
+        
+        function sendGrokMessage() {
+            const input = document.getElementById('grok-input');
+            if (!input.value.trim()) return;
+            
+            addGrokMessage(input.value.trim(), false);
+            
+            const userMsg = input.value.trim();
+            input.value = '';
+            
+            setTimeout(() => {
+                let reply = "Cảm ơn bạn! Grok 4.3 đang xử lý câu hỏi của bạn...";
+                
+                if (userMsg.toLowerCase().includes('vip')) {
+                    reply = "Hiện tại có 4 gói VIP: Blue, Artist (tím), Celebrity (vàng), và Legend (cầu vồng). Bạn muốn biết chi tiết gói nào?";
+                } else if (userMsg.toLowerCase().includes('tính năng')) {
+                    reply = "Tính năng hot nhất hiện tại là: Tạo file thật (PDF, Slide, Excel), clone website từ ảnh, và Grok có quyền truy cập máy tính!";
+                } else {
+                    reply = "Câu hỏi hay đấy! Grok 4.3 beta đang cải thiện hàng ngày. Bạn muốn thử tính năng VIP nào trước?";
+                }
+                
+                addGrokMessage(reply, true);
+            }, 800);
+        }
+        
+        // Like & Comment
+        function likePost(element) {
+            const countEl = element.querySelector('.like-count');
+            let count = parseInt(countEl.textContent.replace('K','')) * 1000 || parseInt(countEl.textContent);
+            
+            countEl.textContent = (count + 1).toLocaleString();
+            element.querySelector('i').classList.add('text-[#1877f2]');
+        }
+        
+        function showComments(element) {
+            alert("Tính năng bình luận đã sẵn sàng! (Grok 4.3 sẽ hỗ trợ tốt hơn nữa)");
+        }
+        
+        function createStory() {
+            alert("Tạo story VIP thành công! (Chỉ VIP mới có hiệu ứng đặc biệt)");
+        }
+        
+        function showCreatePostModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/70 z-[9999] flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass w-full max-w-md rounded-3xl mx-4">
+                    <div class="p-5">
+                        <div class="font-bold text-xl mb-4">Tạo bài viết</div>
+                        <textarea id="post-text" class="w-full border rounded-2xl p-4 h-32" placeholder="Bạn đang nghĩ gì?"></textarea>
+                    </div>
+                    <div class="px-5 py-4 border-t flex justify-end gap-x-3">
+                        <button onclick="this.closest('.fixed').remove()" class="px-6 py-2 text-gray-600">Hủy</button>
+                        <button onclick="postStatus(this)" class="px-8 py-2 bg-[#1877f2] text-white rounded-3xl font-semibold">Đăng</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function postStatus(btn) {
+            const text = btn.closest('.fixed').querySelector('#post-text').value;
+            if (!text) return;
+            
+            const feed = document.getElementById('feed-container');
+            const newPost = document.createElement('div');
+            newPost.className = `glass modern-post rounded-3xl shadow mb-5 ${currentVIP === 'gold' || currentVIP === 'rainbow' ? 'vip-glow-gold border border-yellow-400/40' : ''}`;
+            newPost.innerHTML = `
+                <div class="p-5">
+                    <div class="flex items-center gap-x-3">
+                        <div class="w-11 h-11 rounded-full overflow-hidden"><img src="https://i.pravatar.cc/44?img=68" alt=""></div>
+                        <div>
+                            <span class="font-semibold">Minh Tuấn</span>
+                            <div class="text-xs text-gray-500">Vừa xong</div>
+                        </div>
+                    </div>
+                    <div class="mt-4">${text}</div>
+                </div>
+                <div class="px-5 py-3 border-t flex justify-between text-sm">
+                    <div onclick="likePost(this)" class="flex items-center gap-x-1 cursor-pointer">
+                        <i class="far fa-thumbs-up"></i> <span class="like-count">1</span>
+                    </div>
+                </div>
+            `;
+            feed.prepend(newPost);
+            btn.closest('.fixed').remove();
+            showToast("Bài viết đã đăng thành công!");
+        }
+        
+        function init() {
+            initTailwind();
+            
+            // Default VIP
+            const avatar = document.getElementById('profile-avatar');
+            avatar.style.border = '3px solid #1877f2';
+            
+            // Welcome message
+            setTimeout(() => {
+                console.log('%c[Facebook VIP 2026] Grok 4.3 - Đã sẵn sàng!', 'color:#1877f2');
+            }, 1000);
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
